@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Keyur Vyas — Power Platform & D365 CE Consultant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #080D1A;
+    --navy-2: #0D1526;
+    --navy-3: #111D35;
+    --navy-card: #0F1929;
+    --cyan: #00C8F0;
+    --cyan-dim: rgba(0,200,240,0.12);
+    --cyan-glow: rgba(0,200,240,0.06);
+    --purple: #7C5CFC;
+    --purple-dim: rgba(124,92,252,0.12);
+    --white: #F0F6FF;
+    --white-dim: rgba(240,246,255,0.7);
+    --white-muted: rgba(240,246,255,0.38);
+    --border: rgba(0,200,240,0.14);
+    --border-subtle: rgba(240,246,255,0.07);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--white); line-height: 1.65; overflow-x: hidden; }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: linear-gradient(rgba(0,200,240,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,200,240,0.035) 1px, transparent 1px);
+    background-size: 52px 52px;
+    pointer-events: none; z-index: 0;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(8,13,26,0.82); backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.82rem; font-weight: 500; color: var(--white-dim); text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta { font-size: 0.82rem; font-weight: 600; padding: 0.45rem 1.2rem; border-radius: 100px; border: 1px solid var(--cyan); color: var(--cyan); text-decoration: none; transition: background 0.2s, color 0.2s; }
+  .nav-cta:hover { background: var(--cyan); color: var(--navy); }
+  #hero { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 7rem 1.5rem 4rem; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--cyan); border: 1px solid var(--border); border-radius: 100px; padding: 0.35rem 1rem; margin-bottom: 2rem; background: var(--cyan-glow); letter-spacing: 0.06em; }
+  .hero-badge .dot { width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .hero-name { font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1; margin-bottom: 0.6rem; }
+  .hero-name .highlight { background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1rem, 2.5vw, 1.4rem); font-weight: 400; color: var(--white-dim); margin-bottom: 1.5rem; }
+  .hero-desc { max-width: 560px; font-size: 0.97rem; color: var(--white-muted); line-height: 1.75; margin: 0 auto 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 600; padding: 0.75rem 1.8rem; border-radius: 100px; background: var(--cyan); color: var(--navy); text-decoration: none; border: none; cursor: pointer; transition: opacity 0.2s, transform 0.15s; }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-secondary { font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 500; padding: 0.75rem 1.8rem; border-radius: 100px; background: transparent; color: var(--white); text-decoration: none; border: 1px solid var(--border-subtle); cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+  .hero-stats { display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap; margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border-subtle); width: 100%; max-width: 620px; }
+  .stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--cyan); letter-spacing: -0.03em; display: block; }
+  .stat-label { font-size: 0.75rem; color: var(--white-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+  section { position: relative; z-index: 1; padding: 6rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--cyan); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.6rem; }
+  .section-eyebrow::after { content: ''; display: inline-block; width: 36px; height: 1px; background: var(--cyan); opacity: 0.5; }
+  .section-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 3.5rem; line-height: 1.1; }
+  #about .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text p { font-size: 0.97rem; color: var(--white-dim); margin-bottom: 1.25rem; line-height: 1.8; }
+  .about-text strong { color: var(--cyan); font-weight: 600; }
+  .about-meta { display: flex; flex-direction: column; gap: 1rem; }
+  .meta-card { background: var(--navy-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; display: flex; align-items: flex-start; gap: 1rem; }
+  .meta-icon { font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0; }
+  .meta-card h4 { font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--white); }
+  .meta-card p { font-size: 0.8rem; color: var(--white-muted); line-height: 1.5; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+  .skill-group { background: var(--navy-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; transition: border-color 0.2s; }
+  .skill-group:hover { border-color: var(--border); }
+  .skill-group-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 600; color: var(--cyan); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 0.3rem 0.75rem; border-radius: 100px; background: var(--navy-3); border: 1px solid var(--border-subtle); color: var(--white-dim); }
+  .exp-timeline { position: relative; padding-left: 2.5rem; }
+  .exp-timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--cyan), var(--purple), transparent); opacity: 0.4; }
+  .exp-item { position: relative; margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border-subtle); }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; }
+  .exp-dot { position: absolute; left: -2.85rem; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--navy); border: 2px solid var(--cyan); box-shadow: 0 0 0 4px rgba(0,200,240,0.1); }
+  .exp-meta { display: flex; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+  .exp-company { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--white); }
+  .exp-period { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--cyan); background: var(--cyan-dim); border: 1px solid rgba(0,200,240,0.2); padding: 0.25rem 0.7rem; border-radius: 100px; letter-spacing: 0.04em; white-space: nowrap; }
+  .exp-role { font-size: 0.88rem; color: var(--white-muted); margin-bottom: 1rem; font-weight: 500; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .exp-bullets li { font-size: 0.88rem; color: var(--white-dim); padding-left: 1.2rem; position: relative; line-height: 1.65; }
+  .exp-bullets li::before { content: '▹'; position: absolute; left: 0; color: var(--cyan); font-size: 0.75rem; top: 0.05rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .project-card { background: var(--navy-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 1.75rem; transition: border-color 0.2s, transform 0.2s; display: flex; flex-direction: column; gap: 1rem; }
+  .project-card:hover { border-color: var(--border); transform: translateY(-3px); }
+  .project-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .project-icon { width: 42px; height: 42px; border-radius: 10px; background: var(--cyan-dim); border: 1px solid rgba(0,200,240,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+  .project-sector { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--purple); background: var(--purple-dim); border: 1px solid rgba(124,92,252,0.2); padding: 0.25rem 0.65rem; border-radius: 100px; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+  .project-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--white); letter-spacing: -0.02em; line-height: 1.2; }
+  .project-client { font-size: 0.78rem; color: var(--cyan); font-weight: 500; margin-top: 0.2rem; }
+  .project-desc { font-size: 0.85rem; color: var(--white-muted); line-height: 1.7; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+  .tech-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; padding: 0.22rem 0.6rem; border-radius: 100px; background: var(--navy-3); border: 1px solid var(--border-subtle); color: var(--white-muted); }
+  .project-card-add { border: 1px dashed rgba(0,200,240,0.25); background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.75rem; min-height: 220px; cursor: pointer; transition: border-color 0.2s, background 0.2s; border-radius: var(--radius-lg); padding: 1.75rem; text-decoration: none; }
+  .project-card-add:hover { border-color: var(--cyan); background: var(--cyan-glow); }
+  .add-icon { width: 44px; height: 44px; border-radius: 50%; border: 1px dashed rgba(0,200,240,0.35); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--cyan); }
+  .add-label { font-family: 'Space Grotesk', sans-serif; font-size: 0.88rem; font-weight: 600; color: var(--cyan); }
+  .add-sub { font-size: 0.75rem; color: var(--white-muted); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+  .cert-card { background: var(--navy-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; display: flex; align-items: flex-start; gap: 1rem; transition: border-color 0.2s; }
+  .cert-card:hover { border-color: var(--border); }
+  .cert-logo { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .cert-logo.ms { background: rgba(0,120,212,0.15); border: 1px solid rgba(0,120,212,0.3); }
+  .cert-logo.prog { background: var(--purple-dim); border: 1px solid rgba(124,92,252,0.25); }
+  .cert-name { font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 0.25rem; }
+  .cert-issuer { font-size: 0.75rem; color: var(--white-muted); }
+  .cert-status { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.04em; padding: 0.2rem 0.55rem; border-radius: 100px; margin-top: 0.5rem; display: inline-block; }
+  .cert-status.inprogress { background: var(--purple-dim); border: 1px solid rgba(124,92,252,0.25); color: var(--purple); }
+  .cert-status.planned { background: rgba(240,246,255,0.06); border: 1px solid var(--border-subtle); color: var(--white-muted); }
+  .contact-box { background: var(--navy-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 3.5rem; text-align: center; max-width: 700px; margin: 0 auto; position: relative; overflow: hidden; }
+  .contact-box::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 280px; height: 280px; background: radial-gradient(circle, rgba(0,200,240,0.07) 0%, transparent 70%); pointer-events: none; }
+  .contact-box h3 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 1rem; }
+  .contact-box p { font-size: 0.92rem; color: var(--white-muted); max-width: 440px; margin: 0 auto 2rem; line-height: 1.7; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .contact-link { display: flex; align-items: center; gap: 0.55rem; font-size: 0.85rem; font-weight: 500; color: var(--white-dim); text-decoration: none; background: var(--navy-3); border: 1px solid var(--border-subtle); border-radius: 100px; padding: 0.6rem 1.2rem; transition: border-color 0.2s, color 0.2s; }
+  .contact-link:hover { border-color: var(--cyan); color: var(--cyan); }
+  .available-badge { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.72rem; color: #00C864; background: rgba(0,200,100,0.1); border: 1px solid rgba(0,200,100,0.2); border-radius: 100px; padding: 0.3rem 0.85rem; margin-bottom: 1rem; font-weight: 500; }
+  .available-badge .green-dot { width: 6px; height: 6px; background: #00C864; border-radius: 50%; animation: pulse 2s infinite; }
+  footer { position: relative; z-index: 1; text-align: center; padding: 2rem 1.5rem; border-top: 1px solid var(--border-subtle); font-size: 0.75rem; color: var(--white-muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.03em; }
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    #about .about-grid { grid-template-columns: 1fr; }
+    .contact-box { padding: 2rem 1.5rem; }
+    .hero-stats { gap: 2rem; }
+    section { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">Keyur<span>.</span>dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:keyurvyas1212@gmail.com">Hire Me</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-badge"><span class="dot"></span> Microsoft Power Platform &amp; D365 CE Specialist</div>
+  <h1 class="hero-name">Keyur <span class="highlight">Vyas</span></h1>
+  <p class="hero-title">Senior Consultant &middot; Power Platform &middot; Dynamics 365 CE &middot; Azure</p>
+  <p class="hero-desc">Building enterprise-grade automation, CRM, and AI-powered solutions that actually move organisations forward. 5+ years, 15+ delivered projects.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#projects">View My Work</a>
+    <a class="btn-secondary" href="#contact">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">5+</span><span class="stat-label">Years Experience</span></div>
+    <div class="stat-item"><span class="stat-num">15+</span><span class="stat-label">Enterprise Projects</span></div>
+    <div class="stat-item"><span class="stat-num">40%</span><span class="stat-label">Avg. Effort Saved</span></div>
+    <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">Industry Verticals</span></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-eyebrow">01 &middot; About</div>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a Senior Power Platform &amp; Dynamics 365 CE Consultant based in <strong>Ahmedabad, India</strong>, with over 5 years of hands-on experience delivering enterprise solutions for clients across healthcare, education, and the enterprise sector.</p>
+      <p>At <strong>InstaCloud Solutions</strong>, I've led the technical delivery of 15+ complex engagements — from architecting Dataverse data models and building Canvas &amp; Model-Driven Apps, to integrating AI agents using <strong>Copilot Studio and Azure OpenAI</strong>.</p>
+      <p>Through my independent practice <strong>Peak Your Power</strong>, I've helped multiple clients modernise their Dynamics 365 CE environments, implement omnichannel solutions, and automate business processes end-to-end.</p>
+      <p>I don't just write code — I <strong>own delivery quality</strong>, mentor junior devs, contribute to pre-sales, and translate ambiguous business requirements into scalable, maintainable solutions.</p>
+    </div>
+    <div class="about-meta">
+      <div class="meta-card"><span class="meta-icon">📍</span><div><h4>Location</h4><p>Ahmedabad, Gujarat, India &middot; Open to Remote Worldwide</p></div></div>
+      <div class="meta-card"><span class="meta-icon">💼</span><div><h4>Current Role</h4><p>Senior Software Engineer at InstaCloud Solutions (Jan 2021 – Present)</p></div></div>
+      <div class="meta-card"><span class="meta-icon">🎓</span><div><h4>Education</h4><p>BCA &middot; PD Pandya Institute of Computer Applications &middot; 2021 &middot; CGPA 7.5</p></div></div>
+      <div class="meta-card"><span class="meta-icon">🌐</span><div><h4>Languages</h4><p>English (Professional) &middot; Hindi &middot; Gujarati</p></div></div>
+      <div class="meta-card"><span class="meta-icon">✉️</span><div><h4>Contact</h4><p>keyurvyas1212@gmail.com &middot; +91 9898231957</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-eyebrow">02 &middot; Skills</div>
+  <h2 class="section-title">What I Work With</h2>
+  <div class="skills-grid">
+    <div class="skill-group"><div class="skill-group-title">⚡ Power Platform</div><div class="skill-tags"><span class="skill-tag">Power Apps Canvas</span><span class="skill-tag">Model-Driven Apps</span><span class="skill-tag">Power Automate</span><span class="skill-tag">Power BI</span><span class="skill-tag">Power Pages</span><span class="skill-tag">Power Platform Admin</span><span class="skill-tag">PCF Controls</span><span class="skill-tag">AI Builder</span></div></div>
+    <div class="skill-group"><div class="skill-group-title">🔷 Dynamics 365 CE</div><div class="skill-tags"><span class="skill-tag">D365 Sales</span><span class="skill-tag">Customer Insights</span><span class="skill-tag">Customer Service</span><span class="skill-tag">Omnichannel</span><span class="skill-tag">Business Process Flows</span><span class="skill-tag">XrmToolBox</span><span class="skill-tag">C# Plugins</span></div></div>
+    <div class="skill-group"><div class="skill-group-title">☁️ Azure & Cloud</div><div class="skill-tags"><span class="skill-tag">Azure Logic Apps</span><span class="skill-tag">Azure Functions</span><span class="skill-tag">Azure DevOps CI/CD</span><span class="skill-tag">Azure OpenAI</span><span class="skill-tag">Azure AI Foundry</span><span class="skill-tag">Azure App Services</span></div></div>
+    <div class="skill-group"><div class="skill-group-title">🤖 AI & Automation</div><div class="skill-tags"><span class="skill-tag">Copilot Studio</span><span class="skill-tag">Agentic AI</span><span class="skill-tag">MCP Client/Server</span><span class="skill-tag">Azure OpenAI</span><span class="skill-tag">AI Builder</span><span class="skill-tag">Nintex</span></div></div>
+    <div class="skill-group"><div class="skill-group-title">🔌 Integration & APIs</div><div class="skill-tags"><span class="skill-tag">Dataverse Web API</span><span class="skill-tag">Microsoft Graph API</span><span class="skill-tag">REST APIs</span><span class="skill-tag">Salesforce</span><span class="skill-tag">D365 F&amp;O</span><span class="skill-tag">SharePoint Online</span><span class="skill-tag">SQL Server</span></div></div>
+    <div class="skill-group"><div class="skill-group-title">💻 Dev Stack</div><div class="skill-tags"><span class="skill-tag">C#</span><span class="skill-tag">JavaScript</span><span class="skill-tag">TypeScript</span><span class="skill-tag">React</span><span class="skill-tag">SPFx</span><span class="skill-tag">jQuery</span><span class="skill-tag">HTML/CSS</span><span class="skill-tag">Python (basic)</span></div></div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-eyebrow">03 &middot; Experience</div>
+  <h2 class="section-title">Where I've Worked</h2>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-meta"><span class="exp-company">InstaCloud Solutions</span><span class="exp-period">Jan 2021 – Present</span></div>
+      <div class="exp-role">Senior Software Engineer &middot; Power Platform &amp; M365</div>
+      <ul class="exp-bullets">
+        <li>Led technical delivery of 15+ enterprise Power Platform solutions across healthcare, education, and enterprise sectors in an Agile consulting environment.</li>
+        <li>Architected Dataverse data models, Canvas &amp; Model-Driven Apps, and complex Power Automate flows integrated with REST APIs, Microsoft Graph API, and Azure services.</li>
+        <li>Built SPFx solutions on SharePoint Online with React and TypeScript; migrated legacy SharePoint On-Premises infrastructure to the modern platform.</li>
+        <li>Developed Agentic AI solutions using Copilot Studio and Azure OpenAI with MCP Client/Server architecture for enterprise data querying and intelligent automation.</li>
+        <li>Managed Azure DevOps CI/CD pipelines, environment promotion across dev/UAT/production, and full ALM governance.</li>
+        <li>Mentored junior developers, conducted code reviews, and contributed to pre-sales including solution architecture and effort estimation.</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot" style="border-color: var(--purple);"></div>
+      <div class="exp-meta"><span class="exp-company">Peak Your Power</span><span class="exp-period">Jan 2024 – Jul 2025</span></div>
+      <div class="exp-role">Power Platform Technical Consultant &middot; Independent</div>
+      <ul class="exp-bullets">
+        <li>Delivered Power Platform and D365 CE consulting engagements for multiple clients — full SDLC from requirements through production deployment.</li>
+        <li>Developed C# plugins, Power Automate workflows, Azure integrations, and configured Omnichannel for Customer Service and Business Process Flows.</li>
+        <li>Applied CI/CD and ALM governance practices; produced solution documentation and supported client handover activities.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-eyebrow">04 &middot; Projects</div>
+  <h2 class="section-title">Selected Work</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-header"><div class="project-icon">🏥</div><span class="project-sector">Healthcare</span></div>
+      <div><div class="project-name">Patient Care &amp; Nursing Management Platform</div><div class="project-client">InfuCare Rx</div></div>
+      <p class="project-desc">Enterprise Canvas Apps for patient management, nurse scheduling, and clinical notes handling large datasets via delegation-friendly Dataverse design. Automated data sync with CPR+ clinical system. Power BI dashboards for AR tracking and operational KPIs.</p>
+      <div class="project-tech"><span class="tech-chip">Power Apps Canvas</span><span class="tech-chip">Power Automate</span><span class="tech-chip">Power BI</span><span class="tech-chip">Dataverse</span><span class="tech-chip">Azure AI Foundry</span><span class="tech-chip">SQL Server</span><span class="tech-chip">Azure DevOps</span></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header"><div class="project-icon">💼</div><span class="project-sector">Enterprise</span></div>
+      <div><div class="project-name">Job Portal CRM &amp; Workflow Automation</div><div class="project-client">JustApply</div></div>
+      <p class="project-desc">Dynamics 365 Sales CRM with end-to-end lead and job posting lifecycle management. Automated multi-platform job posting and lead capture. Custom PCF React-based map view control, C# plugins, and REST API integrations via Azure Logic Apps.</p>
+      <div class="project-tech"><span class="tech-chip">D365 CE Sales</span><span class="tech-chip">Power Automate</span><span class="tech-chip">Azure Logic Apps</span><span class="tech-chip">PCF (React)</span><span class="tech-chip">C# Plugins</span><span class="tech-chip">Dataverse</span></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header"><div class="project-icon">🎓</div><span class="project-sector">Education</span></div>
+      <div><div class="project-name">Student Enrollment &amp; Events Platform</div><div class="project-client">Varkey Group</div></div>
+      <p class="project-desc">Multi-system enterprise solution integrating D365 Customer Insights, D365 F&O, and Salesforce via Azure Functions. Canvas Apps for student lifecycle and event tracking. Led data migration from legacy systems and cross-functional global Agile delivery.</p>
+      <div class="project-tech"><span class="tech-chip">D365 Customer Insights</span><span class="tech-chip">Power Apps</span><span class="tech-chip">C# Plugins</span><span class="tech-chip">Azure Functions</span><span class="tech-chip">Salesforce</span><span class="tech-chip">XrmToolBox</span></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header"><div class="project-icon">🤖</div><span class="project-sector">AI / Automation</span></div>
+      <div><div class="project-name">AI-Powered Xero to D365 Integration</div><div class="project-client">Multiple Clients</div></div>
+      <p class="project-desc">Copilot Studio agents and AI Builder models for automated invoice extraction from Xero with intelligent routing into Dynamics 365. Agentic AI solutions using Azure OpenAI and MCP Client/Server for enterprise data querying and automated responses.</p>
+      <div class="project-tech"><span class="tech-chip">Copilot Studio</span><span class="tech-chip">Azure OpenAI</span><span class="tech-chip">MCP Client/Server</span><span class="tech-chip">AI Builder</span><span class="tech-chip">D365 CE</span><span class="tech-chip">Power Automate</span></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header"><div class="project-icon">🏢</div><span class="project-sector">M365</span></div>
+      <div><div class="project-name">SharePoint Intranet Platform</div><div class="project-client">Enterprise Client</div></div>
+      <p class="project-desc">Modern SharePoint Online intranet using SPFx with React and TypeScript. Custom web parts, app customizers, and field customizers. Migrated legacy SharePoint On-Premises infrastructure including InfoPath forms and SharePoint Designer workflows.</p>
+      <div class="project-tech"><span class="tech-chip">SharePoint Online</span><span class="tech-chip">SPFx</span><span class="tech-chip">React</span><span class="tech-chip">TypeScript</span><span class="tech-chip">Graph API</span><span class="tech-chip">Power Automate</span><span class="tech-chip">Azure DevOps</span></div>
+    </div>
+
+    <div class="project-card-add" onclick="alert('To add a project: open index.html, copy one of the .project-card blocks, and update the icon, sector, name, client, description, and tech chips.')">
+      <div class="add-icon">+</div>
+      <div class="add-label">Add a Project</div>
+      <div class="add-sub">Edit index.html to add your next project here</div>
+    </div>
+
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="section-eyebrow">05 &middot; Certifications</div>
+  <h2 class="section-title">Credentials</h2>
+  <div class="cert-grid">
+    <div class="cert-card"><div class="cert-logo prog">🏆</div><div><div class="cert-name">PL-400</div><div class="cert-issuer">Microsoft Power Platform Developer</div><span class="cert-status inprogress">In Progress — Q3 2026</span></div></div>
+    <div class="cert-card"><div class="cert-logo prog">🏆</div><div><div class="cert-name">PL-600</div><div class="cert-issuer">Power Platform Solution Architect</div><span class="cert-status planned">Planned</span></div></div>
+    <div class="cert-card"><div class="cert-logo prog">☁️</div><div><div class="cert-name">AZ-900</div><div class="cert-issuer">Microsoft Azure Fundamentals</div><span class="cert-status planned">Planned</span></div></div>
+    <div class="cert-card" style="border-style: dashed; cursor: pointer;" onclick="alert('Add earned certifications by editing the cert-grid section in index.html!')">
+      <div class="cert-logo ms" style="border-style:dashed; color: var(--white-muted);">＋</div>
+      <div><div class="cert-name" style="color: var(--white-muted);">Add Certification</div><div class="cert-issuer">Edit index.html to add more</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box">
+    <div class="available-badge"><span class="green-dot"></span> Available for Remote Roles</div>
+    <h3>Let's Build Something Great</h3>
+    <p>Open to senior remote roles in Power Platform, Dynamics 365 CE, or Microsoft cloud consulting. Full-time or long-term contract — worldwide.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:keyurvyas1212@gmail.com">✉️ keyurvyas1212@gmail.com</a>
+      <a class="contact-link" href="tel:+919898231957">📞 +91 9898231957</a>
+      <a class="contact-link" href="https://linkedin.com/in/keyur-vyas-590b14208" target="_blank">🔗 LinkedIn</a>
+    </div>
+    <a class="btn-primary" href="mailto:keyurvyas1212@gmail.com">Send Me a Message</a>
+  </div>
+</section>
+
+<footer>© 2026 · Keyur Vyas · Hosted free on GitHub Pages</footer>
+
+</body>
+</html>
